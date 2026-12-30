@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности — Звукотека</title>
+    <meta name="description" content="Политика конфиденциальности мобильного приложения Звукотека. Узнайте, какие данные мы собираем и как защищаем вашу приватность.">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #1f1f35;
+            --accent: #6c63ff;
+            --accent-light: #8b83ff;
+            --accent-glow: rgba(108, 99, 255, 0.3);
+            --accent-secondary: #00d4aa;
+            --accent-warm: #ff6b6b;
+            --accent-gold: #ffd93d;
+            --text-primary: #e8e6f0;
+            --text-secondary: #9d9bb0;
+            --text-muted: #6b6980;
+            --border: rgba(108, 99, 255, 0.15);
+            --border-light: rgba(255, 255, 255, 0.06);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 40px rgba(108, 99, 255, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-effects .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.12;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-effects .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .bg-effects .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-secondary);
+            top: 50%;
+            right: -10%;
+            animation-delay: -7s;
+        }
+
+        .bg-effects .orb:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            background: var(--accent-warm);
+            bottom: -5%;
+            left: 30%;
+            animation-delay: -14s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -40px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(15px, 35px) scale(1.02); }
+        }
+
+        /* ===== MUSIC NOTES DECORATION ===== */
+        .music-notes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .music-notes span {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.06;
+            color: var(--accent-light);
+            animation: noteFloat 15s linear infinite;
+        }
+
+        @keyframes noteFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.06; }
+            90% { opacity: 0.06; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, rgba(108, 99, 255, 0.08) 0%, transparent 100%);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .header .logo-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .header .logo-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: var(--shadow-glow);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(108, 99, 255, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(108, 99, 255, 0.4); }
+        }
+
+        .header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 6px 18px;
+            background: rgba(108, 99, 255, 0.12);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-light);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        .updated-date {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+            padding: 12px 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        /* ===== TABLE OF CONTENTS ===== */
+        .toc {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .toc h2 {
+            font-size: 1.1rem;
+            color: var(--accent-light);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toc ol {
+            list-style: none;
+            counter-reset: toc-counter;
+            columns: 2;
+            column-gap: 30px;
+        }
+
+        .toc ol li {
+            counter-increment: toc-counter;
+            margin-bottom: 10px;
+            break-inside: avoid;
+        }
+
+        .toc ol li::before {
+            content: counter(toc-counter, decimal-leading-zero);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-right: 8px;
+        }
+
+        .toc a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: var(--accent-light);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent), var(--accent-secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .section:hover {
+            border-color: var(--border);
+            background: var(--bg-card-hover);
+            box-shadow: var(--shadow);
+        }
+
+        .section:hover::before {
+            opacity: 1;
+        }
+
+        .section h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h2 .icon {
+            font-size: 1.5rem;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(108, 99, 255, 0.1);
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .section p, .section li {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            margin-bottom: 12px;
+        }
+
+        .section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section ul li {
+            padding-left: 24px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .section ul li::before {
+            content: '♪';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .section strong {
+            color: var(--text-primary);
+        }
+
+        /* ===== HIGHLIGHT BOXES ===== */
+        .highlight-box {
+            background: rgba(0, 212, 170, 0.06);
+            border: 1px solid rgba(0, 212, 170, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 18px 22px;
+            margin: 16px 0;
+        }
+
+        .highlight-box.warn {
+            background: rgba(255, 217, 61, 0.06);
+            border-color: rgba(255, 217, 61, 0.2);
+        }
+
+        .highlight-box .box-title {
+            font-weight: 700;
+            color: var(--accent-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .highlight-box.warn .box-title {
+            color: var(--accent-gold);
+        }
+
+        .highlight-box p {
+            margin-bottom: 0 !important;
+            font-size: 0.92rem !important;
+        }
+
+        /* ===== PERMISSIONS TABLE ===== */
+        .perm-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            margin: 16px 0;
+        }
+
+        .perm-table th {
+            text-align: left;
+            padding: 12px 16px;
+            color: var(--accent-light);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .perm-table td {
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .perm-table tr td:first-child {
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+        }
+
+        .perm-table tr td:last-child {
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+
+        .perm-name {
+            font-family: 'Cascadia Code', 'Consolas', monospace;
+            color: var(--accent-secondary);
+            font-size: 0.85rem;
+            background: rgba(0, 212, 170, 0.08);
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer .app-name {
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .footer .contact {
+            margin-top: 12px;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer a:hover {
+            color: var(--accent-light);
+        }
+
+        /* ===== EQUALIZER ANIMATION ===== */
+        .equalizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 24px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .equalizer .bar {
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent), var(--accent-secondary));
+            border-radius: 2px;
+            animation: eq 1.2s ease-in-out infinite;
+        }
+
+        .equalizer .bar:nth-child(1) { animation-delay: 0s; height: 8px; }
+        .equalizer .bar:nth-child(2) { animation-delay: 0.15s; height: 16px; }
+        .equalizer .bar:nth-child(3) { animation-delay: 0.3s; height: 24px; }
+        .equalizer .bar:nth-child(4) { animation-delay: 0.45s; height: 12px; }
+        .equalizer .bar:nth-child(5) { animation-delay: 0.6s; height: 20px; }
+        .equalizer .bar:nth-child(6) { animation-delay: 0.75s; height: 10px; }
+        .equalizer .bar:nth-child(7) { animation-delay: 0.9s; height: 18px; }
+
+        @keyframes eq {
+            0%, 100% { transform: scaleY(0.3); }
+            50% { transform: scaleY(1); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .header h1 { font-size: 1.8rem; }
+            .header .logo-icon { width: 56px; height: 56px; font-size: 28px; }
+            .toc ol { columns: 1; }
+            .section { padding: 24px 20px; }
+            .perm-table th, .perm-table td { padding: 10px 12px; }
+            .container { padding: 24px 14px 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Floating Music Notes -->
+    <div class="music-notes">
+        <span style="left:5%; animation-delay:0s; font-size:20px;">♪</span>
+        <span style="left:15%; animation-delay:2s; font-size:28px;">♫</span>
+        <span style="left:25%; animation-delay:4s; font-size:18px;">♬</span>
+        <span style="left:40%; animation-delay:1s; font-size:24px;">♪</span>
+        <span style="left:55%; animation-delay:3s; font-size:20px;">♩</span>
+        <span style="left:70%; animation-delay:5s; font-size:30px;">♫</span>
+        <span style="left:85%; animation-delay:2.5s; font-size:22px;">♪</span>
+        <span style="left:92%; animation-delay:4.5s; font-size:18px;">♬</span>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-icon">🎵</div>
+            <div>
+                <h1>Звукотека</h1>
+                <p class="subtitle">Политика конфиденциальности</p>
+            </div>
+        </div>
+        <div class="badge">🔒 Ваша приватность — наш приоритет</div>
+        <div class="equalizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="updated-date">
+            📅 Дата последнего обновления: <strong>31 декабря 2026 г.</strong> &nbsp;|&nbsp; Версия документа: 1.0
+        </div>
+
+        <!-- Table of Contents -->
+        <nav class="toc">
+            <h2>📑 Содержание</h2>
+            <ol>
+                <li><a href="#general">Общие положения</a></li>
+                <li><a href="#data-collect">Какие данные мы собираем</a></li>
+                <li><a href="#data-not-collect">Какие данные мы НЕ собираем</a></li>
+                <li><a href="#permissions">Разрешения приложения</a></li>
+                <li><a href="#ads">Реклама и сторонние сервисы</a></li>
+                <li><a href="#purchases">Покупки в приложении</a></li>
+                <li><a href="#storage">Хранение и удаление данных</a></li>
+                <li><a href="#children">Дети</a></li>
+                <li><a href="#changes">Изменения политики</a></li>
+                <li><a href="#contact">Контактная информация</a></li>
+            </ol>
+        </nav>
+
+        <!-- Section 1 -->
+        <section class="section" id="general">
+            <h2><span class="icon">📜</span> 1. Общие положения</h2>
+            <p>Настоящая Политика конфиденциальности (далее — «Политика») описывает, каким образом мобильное приложение <strong>«Звукотека»</strong> (далее — «Приложение») обрабатывает данные пользователей.</p>
+            <p>Разработчик Приложения: <strong>ИП Павленко Кирилл Олегович</strong> (далее — «Разработчик», «мы», «нас»).</p>
+            <p>Используя Приложение, вы соглашаетесь с условиями настоящей Политики. Если вы не согласны с условиями, пожалуйста, не используйте Приложение.</p>
+            <div class="highlight-box">
+                <div class="box-title">✅ Главный принцип</div>
+                <p>Приложение «Звукотека» спроектировано с принципом минимального сбора данных. Весь основной функционал работает <strong>полностью офлайн</strong>. Мы не собираем, не храним и не передаём ваши персональные данные третьим лицам.</p>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="section" id="data-collect">
+            <h2><span class="icon">📥</span> 2. Какие данные мы собираем</h2>
+            <p>Приложение «Звукотека» <strong>не требует регистрации</strong> и <strong>не запрашивает персональные данные</strong> (имя, адрес, телефон, e-mail).</p>
+            <p>Данные, которые могут обрабатываться локально на вашем устройстве:</p>
+            <ul>
+                <li><strong>Настройки приложения</strong> — выбранная тема оформления, настройка высоты тона A4, чувствительность микрофона и другие параметры, которые хранятся исключительно на вашем устройстве.</li>
+                <li><strong>Избранное и история просмотра</strong> — сохраняются локально в памяти устройства для вашего удобства.</li>
+                <li><strong>Сохранённые аккордовые последовательности</strong> — если вы сохраняете результат генератора «Аккорд-Гег», данные хранятся только на вашем устройстве.</li>
+                <li><strong>Флаг покупки</strong> — информация о том, что реклама отключена, хранится локально.</li>
+            </ul>
+            <div class="highlight-box">
+                <div class="box-title">🔒 Локальная обработка</div>
+                <p>Все перечисленные данные хранятся только в локальном хранилище вашего устройства и <strong>никогда не передаются на серверы Разработчика</strong>.</p>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="section" id="data-not-collect">
+            <h2><span class="icon">🚫</span> 3. Какие данные мы НЕ собираем</h2>
+            <p>Приложение «Звукотека» <strong>не собирает и не передаёт</strong> следующие данные:</p>
+            <ul>
+                <li>Аудиозаписи с микрофона — звук обрабатывается <strong>только локально</strong> в режиме реального времени и не записывается в файл без вашего явного действия.</li>
+                <li>Геолокацию и данные о местоположении.</li>
+                <li>Контакты, фото, файлы с вашего устройства.</li>
+                <li>Историю звонков, SMS, данные других приложений.</li>
+                <li>Персональные данные (имя, e-mail, телефон).</li>
+            </ul>
+            <div class="highlight-box">
+                <div class="box-title">🎤 Микрофон</div>
+                <p>Доступ к микрофону используется <strong>исключительно</strong> для анализа звука в режиме реального времени во вкладке «Тонограф». Аудиосигнал обрабатывается локально на устройстве, не записывается в файл и не отправляется в интернет.</p>
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="section" id="permissions">
+            <h2><span class="icon">🔑</span> 4. Разрешения приложения</h2>
+            <p>Приложение запрашивает только необходимые разрешения:</p>
+            <table class="perm-table">
+                <thead>
+                    <tr>
+                        <th>Разрешение</th>
+                        <th>Зачем нужно</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="perm-name">RECORD_AUDIO</span></td>
+                        <td>Захват звука с микрофона для анализа нот, аккордов и темпа во вкладке «Тонограф». Обработка происходит только локально.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="perm-name">INTERNET</span></td>
+                        <td>Загрузка рекламных объявлений (Яндекс Реклама) и совершение покупки для отключения рекламы. Основной контент работает без интернета.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="perm-name">ACCESS_NETWORK_STATE</span></td>
+                        <td>Проверка наличия подключения к интернету для корректной работы рекламы. При отсутствии интернета реклама не показывается.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="perm-name">BILLING</span></td>
+                        <td>Совершение разовой покупки «Поддержать проект» для отключения рекламы через RuStore.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Приложение <strong>не запрашивает</strong> доступ к камере, контактам, геолокации, хранилищу файлов и другим данным, которые не нужны для работы.</p>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="section" id="ads">
+            <h2><span class="icon">📢</span> 5. Реклама и сторонние сервисы</h2>
+            <p>Приложение «Звукотека» является бесплатным. Для поддержки разработки в приложении может отображаться реклама от <strong>Яндекс Рекламная сеть (Яндекс РСЯ)</strong>.</p>
+            <p>Реклама показывается <strong>только при наличии подключения к интернету</strong>. При отсутствии интернета реклама не загружается и не отображается.</p>
+            <div class="highlight-box warn">
+                <div class="box-title">⚠️ Обработка данных рекламным SDK</div>
+                <p>Рекламный SDK Яндекса может собирать обезличенные технические данные (тип устройства, версия ОС, рекламный идентификатор) для подбора релевантной рекламы. Обработка этих данных регулируется <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener" style="color: var(--accent-gold);">Политикой конфиденциальности Яндекса</a>. Мы рекомендуем ознакомиться с ней.</p>
+            </div>
+            <p>Вы можете <strong>навсегда отключить рекламу</strong>, поддержав проект разовой покупкой в приложении. После отключения рекламы рекламный SDK перестаёт запрашивать и показывать объявления.</p>
+            <p>Приложение <strong>не использует</strong> сторонние аналитические сервисы (такие как Firebase Analytics, Amplitude, Mixpanel и др.) для сбора статистики поведения пользователей.</p>
+        </section>
+
+        <!-- Section 6 -->
+        <section class="section" id="purchases">
+            <h2><span class="icon">💳</span> 6. Покупки в приложении</h2>
+            <p>В приложении доступна разовая покупка <strong>«Поддержать проект»</strong>, которая отключает рекламу. Покупка совершается через платёжную систему <strong>RuStore</strong>.</p>
+            <ul>
+                <li>Разработчик <strong>не получает и не хранит</strong> данные вашей банковской карты.</li>
+                <li>Платёжные данные обрабатываются на стороне RuStore и платёжных систем в соответствии с их политиками безопасности.</li>
+                <li>Разработчик получает только факт успешной покупки, после чего на вашем устройстве сохраняется флаг «реклама отключена».</li>
+                <li>Покупка не открывает дополнительных функций — она только отключает показ рекламы.</li>
+            </ul>
+        </section>
+
+        <!-- Section 7 -->
+        <section class="section" id="storage">
+            <h2><span class="icon">🗂️</span> 7. Хранение и удаление данных</h2>
+            <p>Все пользовательские данные (настройки, избранное, сохранённые последовательности) хранятся <strong>локально на вашем устройстве</strong> во внутреннем хранилище приложения.</p>
+            <p>Временные данные анализа звука (результаты «Тонографа», временные графики, кэш текущей сессии) <strong>автоматически удаляются</strong> при выходе из приложения или при следующем запуске.</p>
+            <p>Вы можете удалить все данные приложения в любой момент:</p>
+            <ul>
+                <li>Через настройки приложения: пункт «Очистить временные данные».</li>
+                <li>Через системные настройки устройства: Настройки → Приложения → Звукотека → Очистить данные.</li>
+                <li>Удалив приложение с устройства — все связанные данные будут удалены автоматически.</li>
+            </ul>
+        </section>
+
+        <!-- Section 8 -->
+        <section class="section" id="children">
+            <h2><span class="icon">👶</span> 8. Дети</h2>
+            <p>Приложение «Звукотека» имеет образовательный характер и может использоваться несовершеннолетними. Приложение не собирает персональные данные детей и не содержит контента, предназначенного только для взрослых.</p>
+            <p>Реклама, показываемая через Яндекс РСЯ, соответствует требованиям законодательства Российской Федерации о рекламе и не содержит материалов, запрещённых для показа несовершеннолетним.</p>
+        </section>
+
+        <!-- Section 9 -->
+        <section class="section" id="changes">
+            <h2><span class="icon">🔄</span> 9. Изменения политики</h2>
+            <p>Разработчик оставляет за собой право вносить изменения в настоящую Политику. Обновлённая версия будет публиковаться на данной странице с указанием даты обновления.</p>
+            <p>Рекомендуется периодически проверять эту страницу на предмет изменений. Продолжение использования Приложения после внесения изменений означает ваше согласие с обновлённой Политикой.</p>
+        </section>
+
+        <!-- Section 10 -->
+        <section class="section" id="contact">
+            <h2><span class="icon">✉️</span> 10. Контактная информация</h2>
+            <p>По вопросам, связанным с настоящей Политикой конфиденциальности или работой Приложения, вы можете обратиться к Разработчику:</p>
+            <ul>
+                <li><strong>Разработчик:</strong> ИП Павленко Кирилл Олегович</li>
+                <li><strong>ИНН:</strong> 182701804688</li>
+                <li><strong>Регион:</strong> Удмуртская Республика, г. Ижевск</li>
+                <li><strong>E-mail для связи:</strong> <a href="mailto:zvukoteka.app@yandex.ru" style="color: var(--accent-light);">zvukoteka.app@yandex.ru</a></li>
+            </ul>
+            <div class="highlight-box">
+                <div class="box-title">💬 Обратная связь</div>
+                <p>Если у вас есть вопросы о приватности или предложения по улучшению приложения — напишите нам. Мы стараемся отвечать в течение 3 рабочих дней.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="equalizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <p>© 2026 <span class="app-name">Звукотека</span> — офлайн-справочник и помощник музыканта</p>
+        <p class="contact">ИП Павленко Кирилл Олегович &nbsp;•&nbsp; ИНН 182701804688 &nbsp;•&nbsp; г. Ижевск</p>
+        <p style="margin-top: 8px;">
+            <a href="https://www.rustore.ru" target="_blank" rel="noopener">Страница приложения в RuStore</a>
+        </p>
+    </footer>
+
+</body>
+</html>
